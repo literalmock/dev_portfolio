@@ -13,7 +13,8 @@ const works: [string, string, boolean][] = [
   ['A cut above the rest', "Portfolio website for a video editor", true],
   ['Made for the spotlight', 'Showcase website for a content creator', true],
   ['Agency, open for business', 'Agency website with a bold, fast front door', true],
-  ['Law firm, case in progress', 'Law firm website, currently being built', false],
+  ['Law firm, case closed', 'Law firm website, built to earn trust on first click', true],
+  ['Six yards, one click away', 'Shopify storefront for a saree e-commerce brand', false],
 ];
 
 let ctx: AudioContext | undefined;
