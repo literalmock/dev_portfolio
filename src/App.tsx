@@ -29,7 +29,10 @@ export default function App() {
   const [path, setPath] = useState(readPath);
 
   useEffect(() => {
-    const on = () => { setPath(readPath()); window.scrollTo(0, 0); };
+    let current = readPath();
+    const on = () => { current = readPath(); setPath(current); window.scrollTo(0, 0); };
+    // Back/forward within a page (opening or closing a project) keeps the scroll position.
+    const pop = () => { if (readPath() !== current) on(); };
     // Internal links (href="/projects") switch routes without a page reload.
     const click = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest('a');
@@ -39,9 +42,9 @@ export default function App() {
       if (a.pathname !== location.pathname) history.pushState(null, '', a.pathname);
       on();
     };
-    window.addEventListener('popstate', on);
+    window.addEventListener('popstate', pop);
     document.addEventListener('click', click);
-    return () => { window.removeEventListener('popstate', on); document.removeEventListener('click', click); };
+    return () => { window.removeEventListener('popstate', pop); document.removeEventListener('click', click); };
   }, []);
 
   useEffect(() => {

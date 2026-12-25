@@ -28,7 +28,7 @@ const skills = [
 const projects = [
   {
     name: 'Clip Captions',
-    url: 'https://landing.clipcaptions.video/',
+    url: 'https://youtu.be/JaFKp1tLvxs',
     description: 'Automatic transcription and styled captions for short-form video with word-level sync.',
     keywords: ['React', 'Redis', 'BullMQ', 'FFmpeg'],
   },
@@ -49,6 +49,12 @@ const projects = [
     url: 'https://github.com/literalmock/mifo',
     description: 'Terminal system monitor for macOS covering CPU, memory, disk, network, battery and thermals. Written in Go.',
     keywords: ['Go', 'Bubble Tea', 'TUI', 'macOS'],
+  },
+  {
+    name: 'Homelab Media Stack',
+    url: 'https://github.com/literalmock/Homelab-Media-Stack',
+    description: 'Self-hosted media server in Docker with one-command setup that sizes itself to the machine.',
+    keywords: ['Docker', 'Python', 'Bash', 'Tailscale'],
   },
   {
     name: 'Password Generator',
