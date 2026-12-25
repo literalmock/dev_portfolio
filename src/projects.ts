@@ -60,6 +60,7 @@ export const projects: Project[] = [
     image: '/projects/homelab-media-stack.webp',
     backdrop: '/projects/backdrops/homelab-media-stack.webp',
     alt: 'Homelab Media Stack architecture diagram showing how its Docker services connect',
+    demo: 'https://youtu.be/dGYlsbN71Lw',
     repo: 'https://github.com/literalmock/Homelab-Media-Stack',
   },
   {
