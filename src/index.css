@@ -57,8 +57,8 @@ a:focus-visible,button:focus-visible { outline:1px solid var(--text); outline-of
 .steps button:hover i,.steps [aria-current] i { background:var(--text); }
 .steps [aria-current] i { height:20px; }
 @media (max-width:760px) { .steps { margin-right:-26px; } }
-/* short screens: keep the links above the dock */
-@media (max-height:760px) and (min-width:761px) { .pinned-stage { top:68px; width:min(100%,(100vh - 410px)*1.6); } .frame-names { margin-top:16px; font-size:2.2rem; } }
+/* short screens: shrink only the picture, so the links stay above the dock */
+@media (max-height:760px) and (min-width:761px) { .pinned-stage { top:68px; } .pinned .tile { width:min(100%,(100vh - 320px)*1.6); } .frame-names { margin-top:16px; font-size:2.2rem; } }
 
 /* tech stack */
 .tech-list { display:flex; flex-wrap:wrap; gap:8px; }
