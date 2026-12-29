@@ -1,7 +1,7 @@
 const jobs = [
   { group: 'Now', role: 'Backend & Full-stack Developer', org: '', tag: 'Freelance', period: '2026 — Present', note: 'Building APIs, dashboards and product backends for clients.' },
-  { group: 'Previously', role: 'SDE Intern', org: 'Axipays', period: 'Mar — Jun 2026', note: 'Payments-side backend work: services, integrations and reliability.' },
-  { group: 'Previously', role: 'Founder / Developer', org: 'Clip Captions', period: '2025', note: 'AI captions SaaS. Queues, retries and a media processing pipeline.' },
+  { group: 'Previously', role: 'SDE Intern', org: 'Axipays', period: 'Apr — Jun 2026', note: 'Frontend work for a payment gateway: React pages, payment flow UI, and a landing page hero graphic coded in pure CSS.' },
+  { group: 'Previously', role: 'Founder / Developer', org: 'Clip Captions', period: '2026', note: 'AI captions for short videos, with a job queue, a separate worker and FFmpeg rendering. Built with Claude Code.' },
 ];
 
 export default function ExperienceSection() {

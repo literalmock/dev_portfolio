@@ -17,6 +17,18 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'krikbuzz-live',
+    title: 'Krikbuzz Live',
+    type: 'Real-time sports app',
+    description: 'Live cricket match centre. Every ball is saved before it is sent, so fans who reconnect get the balls they missed. Built with Claude Code, with the interface designed in Stitch.',
+    tags: ['TypeScript', 'WebSockets', 'PostgreSQL', 'Redis'],
+    image: '/projects/krikbuzz-live.webp',
+    backdrop: '/projects/backdrops/krikbuzz-live.webp',
+    alt: 'Krikbuzz Live match centre with the live score and ball-by-ball feed',
+    live: 'https://krikbuzz.heyshivam.dev',
+    repo: 'https://github.com/literalmock/krikbuzz-live',
+  },
+  {
     slug: 'clip-captions',
     title: 'Clip Captions',
     type: 'AI SaaS',
@@ -26,7 +38,7 @@ export const projects: Project[] = [
     backdrop: '/projects/backdrops/clip-captions.webp',
     alt: 'Clip Captions landing page with a video preview',
     demo: 'https://youtu.be/JaFKp1tLvxs',
-    repo: 'https://github.com/literalmock/quicksubs',
+    repo: 'https://github.com/literalmock/clipcaptions',
   },
   {
     slug: 'nexventure',
@@ -39,17 +51,6 @@ export const projects: Project[] = [
     alt: 'NexVenture landing page with a live dealroom panel',
     live: 'https://nex-venture-backend.vercel.app',
     repo: 'https://github.com/literalmock/NexVenture',
-  },
-  {
-    slug: 'mifo',
-    title: 'mifo',
-    type: 'Terminal system monitor',
-    description: 'Live macOS system monitor for the terminal: CPU, memory, disk, network, battery and thermals. Pure Go, no root, no cgo.',
-    tags: ['Go', 'Bubble Tea', 'TUI', 'macOS'],
-    image: '/projects/mifo.webp',
-    backdrop: '/projects/backdrops/mifo.webp',
-    alt: 'mifo overview screen with CPU, memory, disk and network panels in a terminal',
-    repo: 'https://github.com/literalmock/mifo',
   },
   {
     slug: 'homelab-media-stack',

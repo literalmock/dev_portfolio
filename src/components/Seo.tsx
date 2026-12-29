@@ -27,6 +27,12 @@ const skills = [
 
 const projects = [
   {
+    name: 'Krikbuzz Live',
+    url: 'https://krikbuzz.heyshivam.dev',
+    description: 'Real-time cricket match centre with ball-by-ball updates over WebSockets and replay after a reconnect.',
+    keywords: ['TypeScript', 'Fastify', 'WebSockets', 'PostgreSQL', 'Redis'],
+  },
+  {
     name: 'Clip Captions',
     url: 'https://youtu.be/JaFKp1tLvxs',
     description: 'Automatic transcription and styled captions for short-form video with word-level sync.',
@@ -43,12 +49,6 @@ const projects = [
     url: 'https://github.com/literalmock/NexVenture',
     description: 'MERN platform connecting founders, investors, mentors and students.',
     keywords: ['MongoDB', 'Express', 'React', 'Node.js'],
-  },
-  {
-    name: 'mifo',
-    url: 'https://github.com/literalmock/mifo',
-    description: 'Terminal system monitor for macOS covering CPU, memory, disk, network, battery and thermals. Written in Go.',
-    keywords: ['Go', 'Bubble Tea', 'TUI', 'macOS'],
   },
   {
     name: 'Homelab Media Stack',
