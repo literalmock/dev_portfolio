@@ -29,6 +29,17 @@ export const projects: Project[] = [
     repo: 'https://github.com/literalmock/krikbuzz-live',
   },
   {
+    slug: 'tapit',
+    title: 'Tapit',
+    type: 'Chrome extension',
+    description: 'Fills job applications in one tap from details saved in your browser, and leaves the submit to you. Optional AI drafts use your own Groq key, with names and contact details swapped for placeholders first.',
+    tags: ['TypeScript', 'React', 'WXT', 'Groq'],
+    image: '/projects/tapit.webp',
+    backdrop: '/projects/backdrops/tapit.webp',
+    alt: 'Job application form filled in by Tapit, with a message saying 9 fields were filled',
+    repo: 'https://github.com/literalmock/Tapit',
+  },
+  {
     slug: 'clip-captions',
     title: 'Clip Captions',
     type: 'AI SaaS',

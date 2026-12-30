@@ -33,6 +33,12 @@ const projects = [
     keywords: ['TypeScript', 'Fastify', 'WebSockets', 'PostgreSQL', 'Redis'],
   },
   {
+    name: 'Tapit',
+    url: 'https://github.com/literalmock/Tapit',
+    description: 'Chrome extension that fills job applications in one tap from details saved in the browser, with optional AI drafts.',
+    keywords: ['TypeScript', 'React', 'WXT', 'Groq'],
+  },
+  {
     name: 'Clip Captions',
     url: 'https://youtu.be/JaFKp1tLvxs',
     description: 'Automatic transcription and styled captions for short-form video with word-level sync.',

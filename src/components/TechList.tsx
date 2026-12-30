@@ -1,8 +1,8 @@
-import { Cable, ListOrdered, type LucideIcon } from 'lucide-react';
+import { Cable, ListOrdered, Sparkles, type LucideIcon } from 'lucide-react';
 import { techLogos } from '../techLogos';
 
 /** For tools with no logo in Simple Icons. */
-const fallback: Record<string, LucideIcon> = { BullMQ: ListOrdered, WebSockets: Cable };
+const fallback: Record<string, LucideIcon> = { BullMQ: ListOrdered, WebSockets: Cable, Groq: Sparkles };
 
 export default function TechList({ tags }: { tags: string[] }) {
   return (

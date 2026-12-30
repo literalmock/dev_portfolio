@@ -43,7 +43,7 @@ a:focus-visible,button:focus-visible { outline:1px solid var(--text); outline-of
   .tile:hover .stage-screen { transform:scale(1.025); }
   .out-link:hover svg { transform:translate(2px,-2px); }
 }
-.pinned { position:relative; display:grid; grid-template-columns:100%; height:calc(560px + 5*62vh); }
+.pinned { position:relative; display:grid; grid-template-columns:100%; height:calc(560px + 6*62vh); }
 .pinned-stage { position:sticky; top:80px; align-self:start; grid-area:1/1; }
 .frame-view { position:relative; aspect-ratio:16/10; overflow:hidden; border-radius:16px; }
 .frame-layer { position:absolute; inset:0; }
