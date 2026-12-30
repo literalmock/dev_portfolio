@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent as RMouseEvent, type ReactNode } from 'react';
 
-/** Custom cursor (dot + lagging ring), background spotlight, scroll progress bar. */
+/** Background spotlight, scroll progress bar. */
 const CLICK_VOLUME = 0.25;
 let audio: AudioContext | undefined;
 let clickBuf: AudioBuffer | undefined;
@@ -25,41 +25,24 @@ function softClick() {
 }
 
 export default function Effects() {
-  const dot = useRef<HTMLDivElement>(null);
-  const ring = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const spot = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-    if (fine) document.body.classList.add('has-cursor');
-    let x = innerWidth / 2, y = innerHeight / 3, rx = x, ry = y, raf = 0;
-
     const move = (e: MouseEvent) => {
-      x = e.clientX; y = e.clientY;
-      spot.current?.style.setProperty('--mx', x + 'px');
-      spot.current?.style.setProperty('--my', y + 'px');
-      const t = (e.target as HTMLElement).closest('a,button,[data-hover]');
-      ring.current?.classList.toggle('active', !!t);
+      if (spot.current) spot.current.style.translate = `${e.clientX}px ${e.clientY}px`;
     };
     const scroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
     };
-    const tick = () => {
-      rx += (x - rx) * 0.16; ry += (y - ry) * 0.16;
-      if (dot.current) dot.current.style.transform = `translate(${x}px,${y}px)`;
-      if (ring.current) ring.current.style.transform = `translate(${rx}px,${ry}px)`;
-      raf = requestAnimationFrame(tick);
-    };
-    tick();
     // Click sample on interactive elements only (rows in the Past work list make their own sound).
     const click = (e: MouseEvent) => { const t = (e.target as HTMLElement).closest('a,button,[role="button"],[data-hover]'); if (t && !t.closest('.work')) softClick(); };
     void loadClick(); // preload so even the first click plays
     addEventListener('click', click, true); // capture: runs before React re-renders and detaches the clicked icon
     addEventListener('mousemove', move);
     addEventListener('scroll', scroll, { passive: true });
-    return () => { cancelAnimationFrame(raf); removeEventListener('mousemove', move); removeEventListener('click', click, true); removeEventListener('scroll', scroll); document.body.classList.remove('has-cursor'); };
+    return () => { removeEventListener('mousemove', move); removeEventListener('click', click, true); removeEventListener('scroll', scroll); };
   }, []);
 
   return (
@@ -67,8 +50,6 @@ export default function Effects() {
       <div className="progress" ref={bar} />
       <div className="spotlight" ref={spot} />
       <div className="grain" />
-      <div className="cursor-ring" ref={ring} />
-      <div className="cursor-dot" ref={dot} />
     </>
   );
 }

@@ -7,7 +7,7 @@ draft: true
 
 This is a sample, so you can see how a real post will look. It is marked as a draft, which means it only shows on localhost and never reaches the live site.
 
-Scroll down and the dock turns into a small pill. It names the section you are in, and the ring fills as you read. Click it to jump around. Scroll up and the dock comes back.
+Scroll down and the dock turns into a small pill. It shows the title, and the ring fills as you read the whole post. Click it to jump to a section. Scroll up and the dock comes back.
 
 ## Add a new post
 
