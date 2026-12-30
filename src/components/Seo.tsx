@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { findPost } from '../posts';
 
 const title = 'Shivam Gupta | Backend Engineer';
 const description = 'Shivam Gupta is a backend engineer building reliable APIs, scalable systems, and practical web products with Node.js, Express, MongoDB, PostgreSQL, Redis, and React.';
@@ -116,19 +117,22 @@ export default function Seo({ path }: { path: string }) {
     const websiteId = `${url}#website`;
     const workId = `${url}#selected-work`;
 
-    document.title = title;
+    const post = findPost(path);
+    const pageTitle = post ? `${post.title} | Shivam Gupta` : title;
+
+    document.title = pageTitle;
     upsertLink('canonical', url);
-    upsertMeta('name', 'description', description);
+    upsertMeta('name', 'description', post?.description ?? description);
     upsertMeta('name', 'author', 'Shivam Gupta');
     upsertMeta('name', 'robots', 'index, follow, max-image-preview:large');
-    upsertMeta('property', 'og:title', title);
-    upsertMeta('property', 'og:description', shortDescription);
-    upsertMeta('property', 'og:type', 'profile');
+    upsertMeta('property', 'og:title', pageTitle);
+    upsertMeta('property', 'og:description', post?.description ?? shortDescription);
+    upsertMeta('property', 'og:type', post ? 'article' : 'profile');
     upsertMeta('property', 'og:url', url);
     upsertMeta('property', 'og:site_name', 'Shivam Gupta Portfolio');
     upsertMeta('name', 'twitter:card', 'summary');
-    upsertMeta('name', 'twitter:title', title);
-    upsertMeta('name', 'twitter:description', shortDescription);
+    upsertMeta('name', 'twitter:title', pageTitle);
+    upsertMeta('name', 'twitter:description', post?.description ?? shortDescription);
 
     upsertJsonLd('shivam-profile-jsonld', {
       '@context': 'https://schema.org',
